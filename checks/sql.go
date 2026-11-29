@@ -49,7 +49,7 @@ func querySQL(ctx *context.Context, driver string, connection string, query stri
 	defer cancel()
 	rows, err := db.QueryContext(tctx, query)
 
-	if err != nil || rows.Err() != nil {
+	if err != nil {
 		return result, fmt.Errorf("failed to query db: %w", err)
 	}
 	defer rows.Close()
@@ -132,6 +132,9 @@ func querySQL(ctx *context.Context, driver string, connection string, query stri
 		result.Rows = append(result.Rows, row)
 	}
 
+	if err := rows.Err(); err != nil {
+		return result, fmt.Errorf("failed to read query results: %w", err)
+	}
 	result.Count = len(result.Rows)
 	return result, nil
 }
