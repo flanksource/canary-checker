@@ -201,6 +201,9 @@ func ellipsis(str string, length int) string {
 		return str
 	}
 	str = strings.TrimSpace(str)
+	if len(str) <= length {
+		return str
+	}
 
 	return strings.TrimSpace(str[0:length-3]) + "..."
 }
