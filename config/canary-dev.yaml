@@ -100,7 +100,6 @@ spec:
       schedulerName: default-scheduler
       securityContext:
         fsGroup: 1000
-      serviceAccount: canary-checker-sa
       serviceAccountName: canary-checker-sa
       terminationGracePeriodSeconds: 30
       volumes:
