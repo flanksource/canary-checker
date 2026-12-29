@@ -186,6 +186,10 @@ type HTTPCheck struct {
 	MaxSSLExpiry int `yaml:"maxSSLExpiry,omitempty" json:"maxSSLExpiry,omitempty"`
 	// Method to use - defaults to GET
 	Method string `yaml:"method,omitempty" json:"method,omitempty"`
+	// NTLM is no longer supported: a check that sets it fails
+	NTLM bool `yaml:"ntlm,omitempty" json:"ntlm,omitempty"`
+	// NTLMv2 is no longer supported: a check that sets it fails
+	NTLMv2 bool `yaml:"ntlmv2,omitempty" json:"ntlmv2,omitempty"`
 	// Digest when set to true will do authentication using HTTP digest
 	Digest bool `yaml:"digest,omitempty" json:"digest,omitempty"`
 	// Request Body Contents
