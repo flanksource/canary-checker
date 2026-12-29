@@ -18,7 +18,7 @@ LOCALBIN ?= $(shell pwd)/.bin
 GOLANGCI_LINT ?= $(LOCALBIN)/golangci-lint
 
 ## Tool Versions
-GOLANGCI_LINT_VERSION ?= v2.8.0
+GOLANGCI_LINT_VERSION ?= v2.15.0
 FUZZTIME ?= 30s
 
 # Image URL to use all building/pushing image targets
