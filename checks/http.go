@@ -97,8 +97,6 @@ func (c *HTTPChecker) generateHTTPRequest(ctx *context.Context, check v1.HTTPChe
 				Username: username,
 				Password: password,
 			},
-			NTLM:   check.NTLM,
-			NTLMV2: check.NTLMv2,
 			Digest: check.Digest,
 		},
 		URL:      check.URL,
@@ -186,10 +184,11 @@ func hydrate(ctx *context.Context, check v1.HTTPCheck) (*v1.HTTPCheck, *models.C
 		return nil, nil, oops, results.Invalidf("no url or connection specified")
 	}
 
-	if ntlm, ok := connection.Properties["ntlm"]; ok {
-		check.NTLM = ntlm == trueString
-	} else if ntlm, ok := connection.Properties["ntlmv2"]; ok {
-		check.NTLMv2 = ntlm == trueString
+	// Without this the username and password would go out as basic auth.
+	for _, property := range []string{"ntlm", "ntlmv2"} {
+		if connection.Properties[property] == trueString {
+			return nil, nil, oops, results.Invalidf("connection property %s is set, and NTLM is no longer supported", property)
+		}
 	}
 
 	templateEnv := map[string]any{}

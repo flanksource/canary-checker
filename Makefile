@@ -18,7 +18,7 @@ LOCALBIN ?= $(shell pwd)/.bin
 GOLANGCI_LINT ?= $(LOCALBIN)/golangci-lint
 
 ## Tool Versions
-GOLANGCI_LINT_VERSION ?= v2.8.0
+GOLANGCI_LINT_VERSION ?= v2.15.0
 FUZZTIME ?= 30s
 
 # Image URL to use all building/pushing image targets
@@ -227,7 +227,7 @@ ginkgo:
 	go install github.com/onsi/ginkgo/v2/ginkgo
 
 .bin/controller-gen: .bin
-		GOBIN=$(PWD)/.bin go install sigs.k8s.io/controller-tools/cmd/controller-gen@v0.16.5
+		GOBIN=$(PWD)/.bin go install sigs.k8s.io/controller-tools/cmd/controller-gen@v0.19.0
 		CONTROLLER_GEN=$(GOBIN)/controller-gen
 
 .bin/yq: .bin
