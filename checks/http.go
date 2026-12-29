@@ -165,6 +165,11 @@ func hydrate(ctx *context.Context, check v1.HTTPCheck) (*v1.HTTPCheck, *models.C
 	results = append(results, result)
 
 	oops := ctx.Oops()
+	// Ignoring NTLM, here or on the connection, would send the username and password as basic auth.
+	if check.NTLM || check.NTLMv2 {
+		return nil, nil, oops, results.Invalidf("ntlm and ntlmv2 are no longer supported")
+	}
+
 	//nolint:staticcheck
 	if check.Endpoint != "" && check.URL != "" {
 		return nil, nil, oops, results.Invalidf("cannot specify both endpoint and url")
@@ -184,7 +189,6 @@ func hydrate(ctx *context.Context, check v1.HTTPCheck) (*v1.HTTPCheck, *models.C
 		return nil, nil, oops, results.Invalidf("no url or connection specified")
 	}
 
-	// Without this the username and password would go out as basic auth.
 	for _, property := range []string{"ntlm", "ntlmv2"} {
 		if connection.Properties[property] == trueString {
 			return nil, nil, oops, results.Invalidf("connection property %s is set, and NTLM is no longer supported", property)

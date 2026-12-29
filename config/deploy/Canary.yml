@@ -4087,6 +4087,12 @@ spec:
                       namespace:
                         description: Namespace to insert the check into, if different to the namespace the canary is defined, e.g.
                         type: string
+                      ntlm:
+                        description: 'NTLM is no longer supported: a check that sets it fails'
+                        type: boolean
+                      ntlmv2:
+                        description: 'NTLMv2 is no longer supported: a check that sets it fails'
+                        type: boolean
                       oauth2:
                         description: Oauth2 Configuration. The client ID & Client secret should go to username & password respectively.
                         properties:

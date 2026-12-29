@@ -2874,6 +2874,14 @@
           "type": "string",
           "description": "Method to use - defaults to GET"
         },
+        "ntlm": {
+          "type": "boolean",
+          "description": "NTLM is no longer supported: a check that sets it fails"
+        },
+        "ntlmv2": {
+          "type": "boolean",
+          "description": "NTLMv2 is no longer supported: a check that sets it fails"
+        },
         "digest": {
           "type": "boolean",
           "description": "Digest when set to true will do authentication using HTTP digest"
