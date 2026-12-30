@@ -6,7 +6,6 @@ import (
 	"os"
 	"path"
 	"strings"
-	"sync"
 	"testing"
 
 	"github.com/flanksource/canary-checker/api/context"
@@ -51,7 +50,6 @@ func init() {
 var _ = ginkgo.Describe("Canary Checks/"+testFolder, func() {
 	logger.Infof("Testing %s", testFolder)
 	files, _ := os.ReadDir(fmt.Sprintf("../%s", testFolder))
-	wg := sync.WaitGroup{}
 	for _, fixture := range files {
 		name := path.Base(fixture.Name())
 		if strings.HasPrefix(name, "_") || !strings.HasSuffix(name, ".yaml") || name == "kustomization.yaml" {
@@ -66,14 +64,8 @@ var _ = ginkgo.Describe("Canary Checks/"+testFolder, func() {
 			continue
 		}
 
-		wg.Add(1)
-		go func() {
-			defer ginkgo.GinkgoRecover()
-			runFixture(name)
-			wg.Done()
-		}()
+		runFixture(name)
 	}
-	wg.Wait()
 })
 
 // func TestRunChecks(t *testing.T) {
