@@ -17,13 +17,14 @@ COPY ./ ./
 RUN --mount=type=cache,target=/root/.cache/go-build,id=go-1.26.1-${TARGETOS}-${TARGETARCH} \
     OS=${TARGETOS} ARCH=${TARGETARCH} make build
 
-FROM flanksource/base-image:0.9.2@sha256:e60fdf4d9330074579ec880e3b220cb0905cdea4477ea62dde4f25685f5cfd8d
+FROM flanksource/base-image:0.12.1@sha256:885b805825c53b5466634ac9251a08dec96990745c0e298dff1e35798a729e38
 ARG TARGETARCH
 
 WORKDIR /app
 
 
 RUN apt-get update && \
+  apt-get upgrade -y && \
   apt-get install -y \
     xz-utils libpq5 \
     --no-install-recommends  && \

@@ -17,12 +17,13 @@ COPY ./ ./
 RUN --mount=type=cache,target=/root/.cache/go-build,id=go-1.26.1-${TARGETOS}-${TARGETARCH} \
     OS=${TARGETOS} ARCH=${TARGETARCH} make build
 
-FROM flanksource/base-image-canary-checker:0.9.2@sha256:2760572cf4bf0869d382aa9d9614487f9803a1ade8bd5b76f0ac6e787d4d3f8b
+FROM flanksource/base-image-canary-checker:0.11.1@sha256:172cbfb003193dc58b5e8e42d3434b855de9d744dcb96d9b9a5cac58b99eec2a
 ARG TARGETARCH
 
 WORKDIR /app
 
 RUN apt-get update && \
+  apt-get upgrade -y && \
   apt-get install -y \
     xz-utils libpq5 \
     --no-install-recommends  && \
