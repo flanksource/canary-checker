@@ -17,7 +17,7 @@ COPY ./ ./
 RUN --mount=type=cache,target=/root/.cache/go-build,id=go-1.26.1-${TARGETOS}-${TARGETARCH} \
     OS=${TARGETOS} ARCH=${TARGETARCH} make build
 
-FROM flanksource/base-image:0.12.1@sha256:885b805825c53b5466634ac9251a08dec96990745c0e298dff1e35798a729e38
+FROM flanksource/base-image:0.12.2@sha256:b67f9fd43b29bd702205a7d8b5abcc40a142926d8ec0bdde633f8e5da86a301d
 ARG TARGETARCH
 
 WORKDIR /app
