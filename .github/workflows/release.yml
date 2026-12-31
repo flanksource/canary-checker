@@ -85,6 +85,7 @@ jobs:
     if: needs.semantic-release.outputs.published == 'true'
     permissions:
       contents: write
+      id-token: write # signs in to Azure to sign the binary
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
 
@@ -96,6 +97,11 @@ jobs:
       - run: make windows compress
         env:
           VERSION: ${{ needs.semantic-release.outputs.tag }}
+
+      - uses: flanksource/action-workflows/actions/sign-windows@4949b7f87b0014fb3f66e1a3b2972c466aa119b2 # flanksource/action-workflows#27
+        with:
+          config: ${{ vars.WINDOWS_SIGNING }}
+          files: .release/canary-checker.exe
 
       - name: Upload binaries to draft release
         env:
